@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(NEXT_TELEMETRY_DISABLED=1 npm run build)"
+    ]
+  }
+}

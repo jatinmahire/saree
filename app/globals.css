@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette drawn from the saree world: rani pink silk, zari gold,
+     aubergine ink, warm mulmul-white cloth. */
+  --color-mulmul: #fcfaf5;
+  --color-rose-ash: #f3e7e4;
+  --color-ink: #2e1420;
+  --color-ink-soft: #5c4250;
+  --color-rani: #b01e5a;
+  --color-rani-deep: #8a1746;
+  --color-zari: #b98a2f;
+  --color-zari-pale: #e8d9b0;
+
+}
+
+/* Font classes defined directly (next/font sets the --font-* variables
+   on <html>) rather than through @theme, which tree-shakes unused vars. */
+body {
+  background: var(--color-mulmul);
+  color: var(--color-ink);
+  font-family: var(--font-karla), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-weight: 400;
+}
+
+.font-gujarati {
+  font-family: var(--font-noto-gujarati), serif;
+}
+
+/* ---- Signature: the zari temple border ----
+   A woven gold band with the triangular "temple" motif found on the
+   pallu of a South-Indian style border. Used as a section divider. */
+.zari-border {
+  height: 14px;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--color-zari) 0 4px,
+      transparent 4px 8px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      var(--color-zari) 0 4px,
+      var(--color-zari-pale) 4px 8px
+    );
+  border-top: 2px solid var(--color-zari);
+  border-bottom: 2px solid var(--color-zari);
+  opacity: 0.9;
+}
+
+.zari-border--thin {
+  height: 6px;
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+}
+
+/* ---- Silk swatch ----
+   Product visuals rendered as draped silk: a body colour with a
+   diagonal sheen, fine woven lines, and a gold "pallu" band at the
+   foot. Replaced automatically when a real photo is provided. */
+.silk {
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--silk-body) 82%, white) 0%,
+      var(--silk-body) 38%,
+      color-mix(in srgb, var(--silk-body) 72%, black) 100%
+    );
+}
+
+.silk::before {
+  /* moving sheen */
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 58%
+  );
+  transform: translateX(-30%);
+  transition: transform 700ms ease;
+}
+
+.group:hover .silk::before,
+.silk:hover::before {
+  transform: translateX(30%);
+}
+
+.silk::after {
+  /* the pallu: a deep band edged in zari at the foot of the drape */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.12) 0 2px,
+      transparent 2px 9px
+    ),
+    linear-gradient(180deg, var(--silk-pallu), color-mix(in srgb, var(--silk-pallu) 70%, black));
+  border-top: 3px solid var(--color-zari);
+  box-shadow: 0 -6px 0 -3px var(--color-zari-pale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silk::before {
+    transition: none;
+  }
+}
